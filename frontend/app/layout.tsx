@@ -8,7 +8,8 @@ import {CartProvider} from "../utils/cart";
 import { Toaster } from "sonner";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
-import Footer from "@/ImpComponent/homePages/Footer";
+import Footer from "../ImpComponent/HomePages/Footer";
+
 
 
 const geistSans = Geist({

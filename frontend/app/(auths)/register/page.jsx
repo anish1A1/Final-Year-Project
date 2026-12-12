@@ -29,8 +29,10 @@ const RegisterPage = () => {
             const response = await register(credentials, router);
             toast.success(response.message);
         } catch (error) {
-            toast.error('Error:', error);
-            alert('Error registering user:');
+            const errorUsername = error?.username ? error?.username[0] : error?.message
+            toast.error(`Error: ${errorUsername || 'Something went wrong'}`);
+            console.log(errorUsername);
+
         }      
     };
 

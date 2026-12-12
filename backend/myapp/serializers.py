@@ -57,6 +57,7 @@ class DashboardSliderSerializer(serializers.ModelSerializer):
 
 class EquipmentSerializer(serializers.ModelSerializer):
     user = serializers.ReadOnlyField(source='user.username')
+    user_manual = serializers.FileField(required=False, allow_null=True)
     class Meta:
         model = Equipment
         fields = '__all__'

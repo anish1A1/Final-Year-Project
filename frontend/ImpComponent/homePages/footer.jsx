@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 
-const Footer = () => {
+const Footer =() => {
   return (
     <footer className="bg-gray-900 px-3  text-gray-400 py-16 ">
       <div className="container mx-auto px-6 md:px-8 ">

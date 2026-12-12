@@ -99,13 +99,18 @@ export const AuthProvider = ({children}) => {
             return {status : "success", message: "You have been registered successfully!"}
         } catch (error) {
 
-            if (error.response && error.response.status) {
-                setError(error.response.data);
-            }
-            else{
-                console.error("Error fetching user data:", error); 
-            }
+            // if (error.response && error.response.status) {
+            //     setError(error.response.data);
+            // }
+            // else{
+            //     console.error("Error fetching user data:", error); 
+            // }
+            
             console.error("Error fetching user data:", error); 
+            // const errorMessage = error?.response?.data || error.message;
+            // console.error(`Error: ${errorMessage}`);
+            // console.error(error)
+            throw error.response?.data;  // Throw the error to be caught in the component
         }finally {
             setLoading(false);
         }
