@@ -58,7 +58,11 @@ export const EquipProvider = ({children}) => {
             const data = new FormData();
 
             for(const key in formData) {
-                data.append(key, formData[key]);
+            // Only append if the value is not null, undefined, or empty string    
+                if (formData[key] !== null && formData[key] !== undefined && formData[key] !== ''){
+
+                    data.append(key, formData[key]);
+                }
             }
 
             if (user){

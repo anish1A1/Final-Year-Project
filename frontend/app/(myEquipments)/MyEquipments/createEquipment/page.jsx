@@ -38,7 +38,7 @@ const CreateEquipment = () => {
     const { name, files } = e.target;
     setFormData({
       ...formData,
-      [name]: files[0],
+      [name]: files && files[0] ? files[0] : null,
     });
   };
 
@@ -48,34 +48,14 @@ const CreateEquipment = () => {
       await createEquipment(formData, router);
       toast.success("Equipment created successfully!");
     } catch (error) {
-
-        const fileValidation = error.user_manual && error.user_manual[0] 
-        if (fileValidation) {
-          toast.error(error.user_manual[0]);
-        } else {
-
-          toast.error(error.message || "Failed to create equipment");
-        }
-      //   const errorResponse = error.response;
-      // console.log(errorResponse);
-      //   if (errorResponse) {
-      //     // Check if errorResponse has specific field errors, e.g., "user_manual"
-      //     Object.keys(errorResponse).forEach((field) => {
-      //       const messages = errorResponse[field];
-      //       if (Array.isArray(messages)) {
-      //         messages.forEach((message) => {
-      //           toast.error(`${field}: ${message}`);
-      //         });
-      //       }
-      //     });
-      //   } else {
-      //     // Fallback to generic error handling
-      //     toast.error(error.message || "Failed to create equipment");
-      //   }
-      }
-      
-    
-  };
+    if (error && typeof error === "object") {
+        const firstKey = Object.keys(error)[0];
+        const firstError = Array.isArray(error[firstKey]) ? error[firstKey][0] : error.message;
+        toast.error(firstError || "Failed to create equipment");
+    } else {
+        toast.error("Failed to create equipment");
+    }
+    }};
 
   return (
     <div className=" bg-gray-50">
