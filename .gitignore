@@ -1,5 +1,7 @@
 # Python / Django virtual environment & cache
 env/
+venv/
+**/venv/
 **/env/
 __pycache__/
 *.py[cod]
